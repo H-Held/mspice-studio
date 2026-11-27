@@ -29,6 +29,13 @@ MSpice `docs/integration/KICAD_FORK.md`).
 | S6 | Firmware in the loop: choose firmware per MCU, start mspice-emu endpoint, show UART console and pin events next to waveforms | Example ESP32 project runs end to end |
 | S7 | Optional AI chat panel with selectable providers (same tool set as the MCP server in mspice-kicad) | Works with no provider configured; key stored in the OS credential store |
 
+## Origin of requirements
+
+Display parts of tasks whose computation lives in MSpice: limit violations
+and traffic light (earlier V30a/V30b, MSpice ENG-15/ENG-16), parasitics
+switch per net (V28, V40; MSpice INT-03, INT-07), progress and sweeps (V23;
+MSpice ENG-18), test runner (MSpice INT-09).
+
 ## Versions
 
 Follows MSpice `docs/VERSIONING.md`: SemVer releases, the README lists which
