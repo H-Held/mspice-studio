@@ -1,0 +1,7 @@
+/target/
+/build/
+*.log
+.vscode/
+.idea/
+# Internal handoff notes (not published)
+/handoff/

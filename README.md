@@ -1,0 +1,18 @@
+# MSpice Studio
+
+Graphical front end for the [MSpice](https://github.com/H-Held/MSpice)
+circuit simulator: run simulations, inspect waveforms in an oscilloscope view,
+edit and validate library parts, run project tests.
+
+> Status: planning. Nothing here works yet. See [docs/PLAN.md](docs/PLAN.md).
+
+## Licence
+
+Apache License 2.0 with the Commons Clause condition, like MSpice: use and
+modify it freely, also in companies, but do not sell it. Provided without
+warranty; the authors accept no liability. See [LICENSE](LICENSE).
+
+## Contributing
+
+Positive and negative tests for every change, English, commits signed off
+with `git commit -s`. See [AGENTS.md](AGENTS.md).
