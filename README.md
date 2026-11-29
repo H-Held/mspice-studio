@@ -15,4 +15,8 @@ warranty; the authors accept no liability. See [LICENSE](LICENSE).
 ## Contributing
 
 Positive and negative tests for every change, English, commits signed off
-with `git commit -s`. See [AGENTS.md](AGENTS.md).
+with `git commit -s`. See [AGENTS.md](AGENTS.md), [workflow](docs/WORKFLOW.md),
+[product plan](docs/PRODUCT_PLAN.md), [tickets](tickets/README.md).
+
+Outside contributors: pull request into `dev`. Team members with write access
+and their AIs: tickets and direct merge into `dev`. Only Henry updates `main`.
