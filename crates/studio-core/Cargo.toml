@@ -1,0 +1,12 @@
+[package]
+name = "studio-core"
+description = "State, actions, version check and errors of MSpice Studio"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
