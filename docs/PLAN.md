@@ -3,20 +3,37 @@
 MSpice Studio is the standalone graphical front end of
 [MSpice](https://github.com/H-Held/MSpice): set up and run simulations, look
 at waveforms, edit and validate library parts, run project tests. It works
-without KiCad. Inside the KiCad-based editor, the same views are reused (see
-MSpice `docs/integration/KICAD_FORK.md`).
+without KiCad. It also works without mspice-emu, then without firmware
+simulation.
 
-## Decisions (proposals, to be confirmed)
+The KiCad fork mspice-eda (C++, wxWidgets, GPLv3) must not include or link
+Studio code (Commons Clause), not even as a DLL. The fork starts Studio as a
+**separate program**, or shows data in its own thin panel. See
+[PRODUCT_PLAN.md](PRODUCT_PLAN.md) and MSpice
+`docs/integration/KICAD_FORK.md`.
 
-| Topic | Proposal | Reason |
+Backlog of this repository. Work runs through [tickets](../tickets/README.md),
+for example `Task: S1`.
+
+## Decisions
+
+Language and GUI toolkit (D5) were decided by Henry on 2026-11-29. The rest are
+proposals.
+
+| Topic | Choice | Reason |
 |---|---|---|
 | Language | Rust | same language as the engine after the migration; one toolchain |
-| GUI toolkit | `egui` (MIT/Apache-2.0) with `egui_plot`, rendering through `wgpu` | immediate mode, fast, cross-platform, permissive licence; custom `wgpu` waveform renderer if `egui_plot` is too slow for long runs |
+| GUI toolkit | `egui`/`eframe` (MIT/Apache-2.0), rendering through `wgpu`. `egui_plot` only from S2; first check that its version matches `egui` | immediate mode, fast, cross-platform, permissive licence; custom `wgpu` waveform renderer if `egui_plot` is too slow for long runs |
 | Avoid | Qt (LGPL handling), Slint (GPL or commercial), Electron (size, speed) | licence or speed |
 | Engine link | MSpice as a Cargo dependency (library crate) for local runs; JSON-RPC client for remote or long runs | no subprocess needed for simple use |
+| mspice-emu link | own process; Studio reads the available targets from emu | licence boundary, no target-specific code in Studio |
 | Platforms | Windows, Linux, macOS | |
 
 ## Features by stage
+
+Allowed now: the Rust GUI base (studio#001). Feature work from S1 on waits for
+the Rust takeover (MSpice#002). S0 stays open until the about box shows the
+real engine and API versions and CI on GitHub is green.
 
 | Stage | Content | Acceptance |
 |---|---|---|
