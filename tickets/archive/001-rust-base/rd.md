@@ -1,10 +1,10 @@
 # 001 - Rust GUI base
 
-- Status: in-progress
+- Status: done
 - Difficulty: medium (GUI toolkit, licences, small state model)
 - Task: S0 (part, S0 stays open)
 - Requested by: Henry
-- Locked by: none (no lock: the remote has no branches yet)
+- Locked by: none
 - Base: dev
 - Branch: ticket/001-rust-base
 - Merge into: dev
