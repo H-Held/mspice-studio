@@ -1,0 +1,38 @@
+# Protected file. Changes need Henry's decision, see docs/WORKFLOW.md.
+
+[graph]
+all-features = true
+
+[advisories]
+yanked = "deny"
+
+[licenses]
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Zlib",
+    "Unicode-3.0",
+    "MPL-2.0",
+]
+unused-allowed-license = "allow"
+# Each exception covers exactly one package and needs Henry's decision.
+exceptions = [
+    # Fonts built into egui. Decision: Henry, 2026-11-29.
+    { crate = "epaint_default_fonts", allow = ["OFL-1.1", "Ubuntu-font-1.0"] },
+]
+
+[licenses.private]
+# Own crates: Apache-2.0 + Commons Clause (LICENSE), never published to a registry.
+ignore = true
+
+[bans]
+multiple-versions = "allow"
+wildcards = "deny"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]

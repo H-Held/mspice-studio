@@ -1,0 +1,16 @@
+[package]
+name = "mspice-studio"
+description = "Desktop application of MSpice Studio"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+eframe = { version = "=0.37.0", default-features = false, features = ["accesskit", "default_fonts", "wayland", "wgpu", "x11"] }
+studio-core = { path = "../studio-core", version = "0.0.0" }
+
+[lints]
+workspace = true
