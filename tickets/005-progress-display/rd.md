@@ -1,0 +1,67 @@
+# 005 - Live progress bar with pattern and cache status
+
+- Status: blocked
+- Difficulty: hard (stream parsing, UI updates from a running process, depends on an engine protocol that is not fixed yet)
+- Task: S1 (part, S1 stays open)
+- Requested by: Henry
+- Locked by: none
+- Base: dev
+- Branch: ticket/005-progress-display
+- Merge into: dev
+- Needs: studio#004 (runner on `dev`); MSpice#019 (`mspice run --progress=json`: progress, detected recurring patterns, cache status)
+- Related: studio#006, MSpice#031 (period cache: real cache values; until then `enabled:false`)
+- Decision: none
+- Version impact: Y
+
+## Goal
+
+While a simulation runs the user sees a progress bar and live numbers: share
+done, simulated time, how many recurring patterns the engine found and how the
+cache is used. No guessing from Studio: all numbers come from the engine.
+
+## Requirements
+
+- R1: `studio-core`: `ProgressParser` reads the line stream of
+  `mspice run --progress=json`: one JSON object per line. Fields are defined by
+  MSpice#019; this ticket uses that definition and must not invent a second
+  one. Expected content (assumed, replace with the real names when
+  MSpice#019 is merged): fraction `0.0..=1.0`, simulated time, patterns
+  found, cache hits, cache misses.
+- R2: `CliRunner` (studio#004) adds `--progress=json` and feeds events to the
+  parser. Non-JSON lines are kept as log text, they do not stop the run.
+- R3: GUI: progress bar with percent text, line "Patterns found: <n>", line
+  "Cache: <hits> hits, <misses> misses". Update at least 10 times per second
+  without blocking. Before the first event: bar in "starting" state
+  ("Waiting for engine...").
+- R4: Bar never goes backwards, never above 100 %. Event with fraction outside
+  `0.0..=1.0` is dropped and counted as a problem line (log), the bar stays.
+- R5: Engine without progress support (option rejected): Studio does not retry
+  without `--progress=json`. It shows `STU040`.
+- R6: At the end of a run the bar shows 100 % for `Finished`, and the last
+  value for `Stopped` or `Failed`.
+
+## Edge cases and errors
+
+- `STU040`: `this MSpice engine does not support progress output. Update MSpice to a version that supports --progress=json`
+  (detected from exit code 2 and the stderr text for an unknown option; exact
+  rule from MSpice#019).
+- Line longer than 64 KiB: dropped with a log note, no crash.
+- Broken JSON line: log text, run continues.
+- Pattern or cache fields missing in an event: shown as "-", bar still works.
+
+## Affected areas
+
+- `crates/studio-core/`: `progress.rs`, `runner.rs`, tests.
+- `crates/studio-app/`: progress panel.
+- `CHANGELOG.md`, `README.md`.
+
+## Out of scope
+
+- Changes of the engine. MSpice#019 delivers the output.
+- Pattern details view, plots (S2).
+
+## Decisions and assumptions
+
+- 2026-12-03: ticket is `blocked` until MSpice#019 is on MSpice `dev`.
+  Field names above are assumed and must be replaced by the real ones before
+  work starts.
