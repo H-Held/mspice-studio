@@ -65,6 +65,8 @@ logic.
 
 ## Decisions and assumptions
 
+- 2026-12-03: Henry confirmed: Studio starts `mspice` as its own process.
+  `docs/PLAN.md` updated.
 - 2026-12-03: runs start `mspice` as process, not as Cargo dependency, because
   stop, progress and core limit are CLI features and keep Studio free of engine
   code (assumed). `docs/PLAN.md` engine link row names the crate for simple

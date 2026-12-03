@@ -25,7 +25,7 @@ proposals.
 | Language | Rust | same language as the engine after the migration; one toolchain |
 | GUI toolkit | `egui`/`eframe` (MIT/Apache-2.0), rendering through `wgpu`. `egui_plot` only from S2; first check that its version matches `egui` | immediate mode, fast, cross-platform, permissive licence; custom `wgpu` waveform renderer if `egui_plot` is too slow for long runs |
 | Avoid | Qt (LGPL handling), Slint (GPL or commercial), Electron (size, speed) | licence or speed |
-| Engine link | MSpice as a Cargo dependency (library crate) for local runs; JSON-RPC client for remote or long runs | no subprocess needed for simple use |
+| Engine link | `mspice` CLI as its own process (`--progress=json`, `--threads`, stop by ending the process); JSON-RPC client for remote or long runs later. Engine code is never duplicated in Studio | Henry, 2026-12-03: progress, thread limit and stop need process control (studio#004) |
 | mspice-emu link | own process; Studio reads the available targets from emu | licence boundary, no target-specific code in Studio |
 | Platforms | Windows, Linux, macOS | |
 
