@@ -4,7 +4,7 @@ Updated: 2026-12-07 UTC
 
 ## State
 
-Code and tests done: `studio-core` (`project.rs`, `recent.rs`, `workspace.rs`,
+Done, ready to merge. Code and tests done: `studio-core` (`project.rs`, `recent.rs`, `workspace.rs`,
 errors `STU010` to `STU014`), `studio-app` (lib with `App`, start screen, name
 dialog, project tree, menu). fmt, clippy, deny, all tests green on Linux.
 Open: C14 (manual screenshot), docs, merge.
@@ -53,6 +53,9 @@ C14, then `THIRD_PARTY.md`, `CHANGELOG.md`, `SUMMARY.md`, merge.
 | `cargo clippy --workspace --all-targets --locked -- -D warnings` | exit 0 |
 | `cargo fmt --check` | exit 0 |
 | `cargo deny check` | `advisories ok, bans ok, licenses ok, sources ok` |
+| `cargo test --workspace --release --locked` (Linux, after `origin/dev` merge) | 45 passed, 0 failed, 0 ignored |
+| C1 to C13, C15 one by one (`--test <file> <filter>`) | all `ok`, each filter runs 1 to 6 tests |
+| C14 manual (Linux, KDE): start screen, recent list with a missing entry, open from list, tree | screenshots taken, window close exit code 0 |
 
 ## Test changes
 
