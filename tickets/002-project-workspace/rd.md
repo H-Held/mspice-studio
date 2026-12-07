@@ -1,10 +1,10 @@
 # 002 - Project workspace: create, open, manage
 
-- Status: ready
+- Status: in-progress
 - Difficulty: medium (new state model, file format, first real screens; no engine link)
 - Task: S1 (part, S1 stays open)
 - Requested by: Henry
-- Locked by: none
+- Locked by: DennisPockrandt
 - Base: dev
 - Branch: ticket/002-project-workspace
 - Merge into: dev

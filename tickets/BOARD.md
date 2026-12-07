@@ -5,7 +5,7 @@ counts.
 
 | # | Title | Status | Difficulty | Locked by | Target | Needs |
 |---|---|---|---|---|---|---|
-| 002 | [Project workspace: create, open, manage](002-project-workspace/rd.md) | ready | medium | - | dev | none |
+| 002 | [Project workspace: create, open, manage](002-project-workspace/rd.md) | in-progress | medium | DennisPockrandt | dev | none |
 | 003 | [Import buttons: KiCad files, libraries, cases](003-import-files/rd.md) | blocked | hard | - | dev | studio#002: project model on `dev` |
 | 004 | [Run a simulation case and stop it](004-run-and-stop/rd.md) | blocked | hard | - | dev | studio#002: project folders on `dev` |
 | 005 | [Live progress bar with pattern and cache status](005-progress-display/rd.md) | blocked | hard | - | dev | studio#004: runner on `dev`; MSpice#019: `--progress=json` |
