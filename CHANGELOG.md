@@ -10,3 +10,6 @@ or `(Z)`. Rules: [docs/WORKFLOW.md](docs/WORKFLOW.md#versions).
 - Shared agent workflow, product plan, ticket and decision system. (Z)
 - Rust workspace: empty window with menus and about dialog, state model and
   version check. (Y)
+- Projects: start screen with "New project", "Open project" and recent
+  projects; fixed project folders and `studio-project.toml` (format 1.0);
+  errors `STU010` to `STU014`. (Y)

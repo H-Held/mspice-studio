@@ -8,6 +8,9 @@ use crate::Error;
 /// What the user can do.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Action {
+    NewProject,
+    OpenProject,
+    CloseProject,
     OpenAbout,
     CloseAbout,
     Quit,
@@ -16,6 +19,9 @@ pub enum Action {
 impl fmt::Display for Action {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.write_str(match self {
+            Self::NewProject => "New project",
+            Self::OpenProject => "Open project",
+            Self::CloseProject => "Close project",
             Self::OpenAbout => "About",
             Self::CloseAbout => "Close about",
             Self::Quit => "Quit",
@@ -45,6 +51,8 @@ impl State {
                 Action::OpenAbout => !self.about_open,
                 Action::CloseAbout => self.about_open,
                 Action::Quit => true,
+                // Need a project or a dialog: see `Workspace`.
+                Action::NewProject | Action::OpenProject | Action::CloseProject => false,
             }
     }
 
@@ -57,6 +65,7 @@ impl State {
             Action::OpenAbout => self.about_open = true,
             Action::CloseAbout => self.about_open = false,
             Action::Quit => self.quit_requested = true,
+            Action::NewProject | Action::OpenProject | Action::CloseProject => {}
         }
         Ok(())
     }

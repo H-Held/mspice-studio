@@ -2,16 +2,44 @@
 // Copyright 2026 The MSpice Authors
 
 use std::fmt;
+use std::path::PathBuf;
 
 use crate::{Action, Version};
 
 /// Errors with stable codes.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Error {
-    InvalidVersion { text: String },
-    UnsupportedMajor { version: Version, supported: u32 },
-    ActionNotAvailable { action: Action },
-    Start { reason: String },
+    InvalidVersion {
+        text: String,
+    },
+    UnsupportedMajor {
+        version: Version,
+        supported: u32,
+    },
+    ActionNotAvailable {
+        action: Action,
+    },
+    Start {
+        reason: String,
+    },
+    InvalidProjectName {
+        name: String,
+    },
+    ProjectFolderNotEmpty {
+        path: PathBuf,
+    },
+    NotAProject {
+        path: PathBuf,
+        reason: Option<String>,
+    },
+    UnsupportedProjectFormat {
+        version: Version,
+        supported: u32,
+    },
+    CannotWrite {
+        path: PathBuf,
+        reason: String,
+    },
 }
 
 impl Error {
@@ -22,6 +50,11 @@ impl Error {
             Self::UnsupportedMajor { .. } => "STU002",
             Self::ActionNotAvailable { .. } => "STU003",
             Self::Start { .. } => "STU004",
+            Self::InvalidProjectName { .. } => "STU010",
+            Self::ProjectFolderNotEmpty { .. } => "STU011",
+            Self::NotAProject { .. } => "STU012",
+            Self::UnsupportedProjectFormat { .. } => "STU013",
+            Self::CannotWrite { .. } => "STU014",
         }
     }
 }
@@ -40,6 +73,33 @@ impl fmt::Display for Error {
                 write!(f, "action '{action}' is not available")
             }
             Self::Start { reason } => write!(f, "cannot start: {reason}"),
+            Self::InvalidProjectName { name } => write!(
+                f,
+                "invalid project name '{name}': use 1 to 64 letters, digits, '-', '_' or space"
+            ),
+            Self::ProjectFolderNotEmpty { path } => write!(
+                f,
+                "cannot create project: '{}' is not empty",
+                path.display()
+            ),
+            Self::NotAProject { path, reason } => {
+                write!(
+                    f,
+                    "'{}' is not an MSpice Studio project (studio-project.toml missing)",
+                    path.display()
+                )?;
+                match reason {
+                    Some(reason) => write!(f, " : {reason}"),
+                    None => Ok(()),
+                }
+            }
+            Self::UnsupportedProjectFormat { version, supported } => write!(
+                f,
+                "project format {version} is not supported, supported formats are {supported}.x"
+            ),
+            Self::CannotWrite { path, reason } => {
+                write!(f, "cannot write '{}': {reason}", path.display())
+            }
         }
     }
 }
