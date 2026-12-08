@@ -6,6 +6,13 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+  # Weekly run: new security advisories show up without a push.
+  schedule:
+    - cron: "17 5 * * 1"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
