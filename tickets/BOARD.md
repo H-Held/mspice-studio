@@ -1,6 +1,6 @@
 # Ticket board
 
-Last updated: 2026-12-07. Rules: [README.md](README.md). Only the state on `dev`
+Last updated: 2026-12-09. Rules: [README.md](README.md). Only the state on `dev`
 counts.
 
 | # | Title | Status | Difficulty | Locked by | Target | Needs |
@@ -10,6 +10,13 @@ counts.
 | 005 | [Live progress bar with pattern and cache status](005-progress-display/rd.md) | blocked | hard | - | dev | studio#004: runner on `dev`; MSpice#019: `--progress=json` |
 | 006 | [CPU core slider, per project](006-core-slider/rd.md) | blocked | medium | - | dev | studio#004: runner on `dev`; MSpice#008: `--threads` on MSpice `dev` |
 | 007 | [Version compatibility check MSpice and emu](007-compat-check/rd.md) | blocked | hard | - | dev | MSpice#020: `--version --json` (ready); emu#003: `--version --json` (ready since MSpice#004 merged); studio#004: runner on `dev` |
+| 008 | [Waveform viewer (oscilloscope view of run results)](008-waveform-viewer/rd.md) | blocked | hard | - | dev | studio#004 (runner and result files on `dev`) |
+| 009 | [Start mspice-emu with a run, firmware co-simulation from Studio](009-emu-process/rd.md) | blocked | hard | - | dev | studio#004 (runner on `dev`); studio#007 (compat check on `dev`); MSpice#057 (`--cosim` on MSpice `dev`) |
+| 010 | [Pin and UART view for firmware runs](010-pin-uart-view/rd.md) | blocked | medium | - | dev | studio#008 (waveform view on `dev`); studio#009 (events file per run) |
+| 011 | [ESP32 example in Studio and product acceptance test](011-esp32-example-acceptance/rd.md) | blocked | medium | - | dev | studio#010 (pin and UART view on `dev`); MSpice#058 (example files on MSpice `dev`) |
+| 012 | [Live edit: change part values while the simulation runs](012-live-edit/rd.md) | blocked | hard | - | dev | MSpice#074 (`mspice session` on MSpice `dev`); studio#008 (waveform view on `dev`) |
+| 013 | [Screenshots, README pictures and social preview images](013-screenshots-readme/rd.md) | blocked | easy | - | dev | studio#011 (ESP32 example runs in Studio on `dev`) |
+| 014 | [Show measurement and check results (PASS/FAIL)](014-check-results-view/rd.md) | blocked | medium | - | dev | MSpice#055 (`--report json` on MSpice `dev`); studio#008 (waveform view on `dev`) |
 
 ## Can start now
 
@@ -24,6 +31,10 @@ counts.
 - 007: needs MSpice#020 and emu#003 (both ready) and 004.
 
 MSpice#002 is done (2026-12-02). New feature tickets need no `Needs: MSpice#002`.
+- 008: needs 004. 009: needs 004, 007 and MSpice#057. 010: needs 008 and 009.
+- 011: needs 010 and MSpice#058. 013: needs 011.
+- 012: needs MSpice#074 and 008. 014: needs MSpice#055 and 008.
+- Release plan 0.1.0: MSpice `docs/RELEASE_0.1.0.md` (Henry, 2026-12-09).
 
 ## Stale locks
 

@@ -1,0 +1,45 @@
+# 010 - Pin and UART view for firmware runs
+
+- Status: blocked
+- Difficulty: medium (reads `--events` file, digital rows, text console)
+- Task: S6 (part)
+- Requested by: Henry
+- Locked by: none
+- Base: dev
+- Branch: ticket/010-pin-uart-view
+- Merge into: dev
+- Needs: studio#008 (waveform view on `dev`); studio#009 (events file per run)
+- Related: MSpice#057 R7 (events format)
+- Decision: none
+- Version impact: Y
+
+## Goal
+
+Product acceptance: "pins and UART are visible". Digital pin rows under the
+analog curves, UART text with time stamps.
+
+## Requirements
+
+- R1: Events file (MSpice#057 R7) read after the run; one digital row per pin
+  (high/low with edges) in the waveform view, sharing its time axis and cursors.
+- R2: UART console pane: received and sent bytes as text, each line with time
+  of its first byte; non-printable bytes as `\xNN`. Toggle hex view.
+- R3: Click on a UART line moves the cursor to its time.
+- R4: Pin names as in the cosim config (endpoint pin name and net).
+
+## Edge cases and errors
+
+- Events file missing for a firmware run: `STU090: no pin events for this run (file <path> missing)`, analog view still shown.
+- Bad line in events file: `STU091: events <file> line <n>: <reason>`, earlier lines kept.
+
+## Affected areas
+
+- `crates/studio-core/` (events reader), `crates/studio-app/` (digital rows, console), tests, `CHANGELOG.md`.
+
+## Out of scope
+
+- Sending UART input from the console during a run (needs live session, MSpice#074).
+
+## Decisions and assumptions
+
+- 2026-12-09: Error codes STU090–STU099 (assumed).
