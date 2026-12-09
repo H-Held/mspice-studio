@@ -2,7 +2,7 @@
 
 ## Setup
 
-As studio#011 (Linux with emulators).
+`cargo build --release --locked`, MSpice `dev` build for the example run.
 
 ## Checks
 
@@ -13,7 +13,7 @@ As studio#011 (Linux with emulators).
 | C3 | R3 | positive | README link check | all images found, each has alt text |
 | C4 | R4 | positive | `file docs/img/social-preview.png` | 1280 × 640 |
 | C5 | R5 | negative | size check | every PNG ≤ 500 KB; check fails on a 600 KB test file |
-| C6 | R1 | negative | run without example result | exit not 0, message `screenshot: run the ESP32 example first (...)` |
+| C6 | R1 | negative | run without example result | exit not 0, message `screenshot: run the buck example first (...)` |
 | C7 | R2 | negative | temp change of window size | pictures differ, determinism check fails |
 | C8 | R3 | negative | broken image link in temp copy | link check fails |
 | C9 | R4 | negative | social image 1280 × 600 in temp copy | size check fails |

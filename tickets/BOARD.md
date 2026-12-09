@@ -15,8 +15,20 @@ counts.
 | 010 | [Pin and UART view for firmware runs](010-pin-uart-view/rd.md) | blocked | medium | - | dev | studio#008 (waveform view on `dev`); studio#009 (events file per run) |
 | 011 | [ESP32 example in Studio and product acceptance test](011-esp32-example-acceptance/rd.md) | blocked | medium | - | dev | studio#010 (pin and UART view on `dev`); MSpice#058 (example files on MSpice `dev`) |
 | 012 | [Live edit: change part values while the simulation runs](012-live-edit/rd.md) | blocked | hard | - | dev | MSpice#074 (`mspice session` on MSpice `dev`); studio#008 (waveform view on `dev`) |
-| 013 | [Screenshots, README pictures and social preview images](013-screenshots-readme/rd.md) | blocked | easy | - | dev | studio#011 (ESP32 example runs in Studio on `dev`) |
+| 013 | [Screenshots, README pictures and social preview images](013-screenshots-readme/rd.md) | blocked | easy | - | dev | studio#008 (waveform view on `dev`); studio#015 (editor on `dev`) |
 | 014 | [Show measurement and check results (PASS/FAIL)](014-check-results-view/rd.md) | blocked | medium | - | dev | MSpice#055 (`--report json` on MSpice `dev`); studio#008 (waveform view on `dev`) |
+| 015 | [Netlist editor with error display](015-netlist-editor/rd.md) | blocked | medium | - | dev | studio#004 (runner on `dev`) |
+| 016 | [Release archives of Studio with checksums](016-release-archives/rd.md) | ready | easy | - | dev | none |
+
+## Releases
+
+Open release: **0.1.0** ([plan](https://github.com/H-Held/MSpice/blob/dev/docs/RELEASE_0.1.0.md)). Next: 0.2.0
+([plan](https://github.com/H-Held/MSpice/blob/dev/docs/RELEASE_0.2.0.md)). Order: cleanup ticket, then open-release
+"Must" tickets (critical path first), then any `ready` ticket.
+
+- 0.1.0 Must: **004 → 008**, 007, 013, 015, 016. Nice: 014, 003.
+- 0.2.0 Must: **009 → 010 → 011**. Nice: 012, 014.
+- Later: 005, 006, 012.
 
 ## Can start now
 
@@ -32,9 +44,10 @@ counts.
 
 MSpice#002 is done (2026-12-02). New feature tickets need no `Needs: MSpice#002`.
 - 008: needs 004. 009: needs 004, 007 and MSpice#057. 010: needs 008 and 009.
-- 011: needs 010 and MSpice#058. 013: needs 011.
+- 011: needs 010 and MSpice#058.
 - 012: needs MSpice#074 and 008. 014: needs MSpice#055 and 008.
 - Release plan 0.1.0: MSpice `docs/RELEASE_0.1.0.md` (Henry, 2026-12-09).
+- 015: needs 004. 016: ready, no needs. 013 now needs 008 and 015 (ESP32 screenshot with 011 in 0.2.0).
 
 ## Stale locks
 
