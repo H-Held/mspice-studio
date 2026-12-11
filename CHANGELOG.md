@@ -16,3 +16,9 @@ or `(Z)`. Rules: [docs/WORKFLOW.md](docs/WORKFLOW.md#versions).
 - Run a case with the `mspice` program and stop it: case list, Run, Stop,
   state line, result list; setting `mspice_path`; errors `STU030` to
   `STU034` (studio#004). (Y)
+
+### Fixed
+
+- `Cargo.lock`: serde 1.0.229 (yanked) updated to 1.0.230; `cargo deny`
+  passes again (studio#017). (Z)
+
