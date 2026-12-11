@@ -6,6 +6,7 @@
 
 mod about;
 mod error;
+mod library;
 mod project;
 mod recent;
 mod state;
@@ -14,6 +15,14 @@ mod workspace;
 
 pub use about::about_lines;
 pub use error::Error;
+pub use library::{
+    CHECK_DELAY, CategoryNode, CheckJob, CheckReport, CliChecker, Conflict, CurvePreview, CurveRef,
+    Diagnostic, ImportPlan, ImportReport, LIBCHECK_PROGRAM, LIBRARY_MANIFEST, Library, LiveCheck,
+    MSPICE_BIN_ENV, NEED_POINTS, ParamField, ParamKind, PartChecker, PartDoc, PartInfo, Resolution,
+    apply_import, backup_path, category_tree, curve_preview, find_installed_library, find_libcheck,
+    mspice_dirs, parse_libcheck_json, part_matches, place_diagnostics, plan_import, read_curve,
+    scan_library, validate_part_id,
+};
 pub use project::{PROJECT_FILE, PROJECT_FOLDERS, PROJECT_FORMAT, Project, validate_name};
 pub use recent::{RECENT_FILE, RECENT_MAX, Recent, RecentEntry, recent_file};
 pub use state::{Action, State};
