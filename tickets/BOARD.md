@@ -1,6 +1,6 @@
 # Ticket board
 
-Last updated: 2026-12-09. Rules: [README.md](README.md). Only the state on `dev`
+Last updated: 2026-12-11. Rules: [README.md](README.md). Only the state on `dev`
 counts.
 
 | # | Title | Status | Difficulty | Locked by | Target | Needs |
@@ -19,6 +19,10 @@ counts.
 | 014 | [Show measurement and check results (PASS/FAIL)](014-check-results-view/rd.md) | blocked | medium | - | dev | MSpice#055 (`--report json` on MSpice `dev`); studio#008 (waveform view on `dev`) |
 | 015 | [Netlist editor with error display](015-netlist-editor/rd.md) | blocked | medium | - | dev | studio#004 (runner on `dev`) |
 | 016 | [Release archives of Studio with checksums](016-release-archives/rd.md) | in-progress | easy | DennisPockrandt | dev | none |
+| 018 | [Library browser and part editor with live validation](018-library-browser-editor/rd.md) | ready | hard | - | dev | none (studio#002 done) |
+| 019 | [Test runner view: project tests, results, jump to the failing time](019-test-runner-view/rd.md) | blocked | medium | - | dev | studio#004, studio#008 |
+| 020 | [Device and stimulus editor](020-stimulus-editor/rd.md) | blocked | hard | - | dev | MSpice#012 |
+| 021 | [Report view: choose checks, export PDF, regenerate automatically](021-report-view/rd.md) | blocked | medium | - | dev | studio#004, MSpice#096 |
 
 ## Releases
 
@@ -32,10 +36,13 @@ Open release: **0.1.0** ([plan](https://github.com/H-Held/MSpice/blob/dev/docs/R
 
 ## Can start now
 
+- 018: Henry's request of 2026-12-11 (library browser and editor).
 - 003, 004: studio#002 merged on 2026-12-07.
 
 ## Waiting (and why)
 
+- 019: needs 004 and 008. 020: needs MSpice#012 (stimulus modes). 021: needs
+  004 and MSpice#096 (PDF report) (all Henry, 2026-12-11).
 - 005: needs 004 and MSpice#019 (progress JSON with patterns and cache).
   The MSpice ticket number is a placeholder, Henry replaces it.
 - 006: needs 004 and MSpice#008 (`--threads`). MSpice#008 itself waits for
