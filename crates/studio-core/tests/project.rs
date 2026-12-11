@@ -309,7 +309,8 @@ fn dir_is_writable(dir: &Path) -> bool {
     let probe = dir.join(".studio-write-probe");
     match fs::File::create(&probe) {
         Ok(_) => {
-            fs::remove_file(&probe).unwrap();
+            let removed = fs::remove_file(&probe);
+            assert!(removed.is_ok(), "cannot remove probe: {removed:?}");
             true
         }
         Err(_) => false,
