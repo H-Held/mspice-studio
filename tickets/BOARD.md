@@ -19,7 +19,6 @@ counts.
 | 014 | [Show measurement and check results (PASS/FAIL)](014-check-results-view/rd.md) | blocked | medium | - | dev | MSpice#055 (`--report json` on MSpice `dev`); studio#008 (waveform view on `dev`) |
 | 015 | [Netlist editor with error display](015-netlist-editor/rd.md) | blocked | medium | - | dev | studio#004 (runner on `dev`) |
 | 016 | [Release archives of Studio with checksums](016-release-archives/rd.md) | in-progress | easy | DennisPockrandt | dev | none |
-| 018 | [Library browser and part editor with live validation](018-library-browser-editor/rd.md) | in-progress | hard | DennisPockrandt | dev | none (studio#002 done) |
 | 019 | [Test runner view: project tests, results, jump to the failing time](019-test-runner-view/rd.md) | blocked | medium | - | dev | studio#004, studio#008 |
 | 020 | [Device and stimulus editor](020-stimulus-editor/rd.md) | blocked | hard | - | dev | MSpice#012 |
 | 021 | [Report view: choose checks, export PDF, regenerate automatically](021-report-view/rd.md) | blocked | medium | - | dev | studio#004, MSpice#096 |

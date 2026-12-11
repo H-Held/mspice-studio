@@ -3,11 +3,18 @@
 
 //! Windows and widgets of MSpice Studio. Logic lives in `studio-core`.
 
+mod library;
+
 use std::io::Write;
 use std::path::PathBuf;
 
 use eframe::egui;
 use studio_core::{Action, Error, FolderDialog, PROJECT_FOLDERS, Workspace, about_lines};
+
+pub use library::{
+    CHOOSE_LIBRARY_TITLE, FOLDER_LABEL, IMPORT_TITLE, LIBRARY_BUTTON, LibraryPanel, SEARCH_LABEL,
+    part_line,
+};
 
 pub const TITLE: &str = "MSpice Studio";
 
@@ -28,6 +35,7 @@ pub struct App {
     workspace: Workspace,
     dialog: Box<dyn FolderDialog>,
     name: String,
+    library: LibraryPanel,
 }
 
 impl App {
@@ -37,11 +45,21 @@ impl App {
             workspace: Workspace::new(recent_file),
             dialog,
             name: String::new(),
+            library: LibraryPanel::default(),
         }
     }
 
     pub const fn workspace(&self) -> &Workspace {
         &self.workspace
+    }
+
+    /// Library panel and part editor (studio#018).
+    pub const fn library(&self) -> &LibraryPanel {
+        &self.library
+    }
+
+    pub const fn library_mut(&mut self) -> &mut LibraryPanel {
+        &mut self.library
     }
 
     /// Draws one frame. Used by `eframe` and by GUI tests.
@@ -62,8 +80,17 @@ impl App {
                 ui.menu_button("Help", |ui| {
                     self.menu_item(ui, Action::OpenAbout, &mut action);
                 });
+                if ui
+                    .selectable_label(self.library.is_open(), LIBRARY_BUTTON)
+                    .clicked()
+                {
+                    self.library.toggle();
+                }
             });
         });
+        let project_dir = self.workspace.project().map(|p| p.dir().to_path_buf());
+        self.library
+            .show(ui, self.dialog.as_mut(), project_dir.as_deref());
         egui::CentralPanel::default().show(ui, |ui| {
             if self.workspace.project().is_some() {
                 self.project_view(ui);

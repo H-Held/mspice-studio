@@ -1,10 +1,10 @@
 # 018 - Library browser and part editor with live validation
 
-- Status: in-progress
+- Status: done
 - Difficulty: hard (form generated from the part schema, live libcheck codes mapped to fields, curve preview)
 - Task: S3
 - Requested by: Henry
-- Locked by: DennisPockrandt
+- Locked by: none
 - Base: dev
 - Branch: ticket/018-library-browser-editor
 - Merge into: dev
