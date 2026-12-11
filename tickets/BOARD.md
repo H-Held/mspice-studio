@@ -73,3 +73,5 @@ Entries stay after archiving.
 
 - 007 will change `crates/studio-core/tests/about.rs` (expected engine line
   depends on probe state). Row in `docs/TEST_CHANGES.md` comes with that ticket.
+- 023: TC-023-1 to TC-023-3, read-only save/write tests skip as root (probe
+  first, `skipped: file writable (root?)`). Rows in `docs/TEST_CHANGES.md`.

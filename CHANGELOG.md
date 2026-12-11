@@ -21,6 +21,8 @@ or `(Z)`. Rules: [docs/WORKFLOW.md](docs/WORKFLOW.md#versions).
 
 ### Fixed
 
+- Tests: read-only save and write tests no longer fail as root (Docker, CI);
+  they probe first and print `skipped: file writable (root?)` (studio#023). (Z)
 - `Cargo.lock`: serde 1.0.229 (yanked) updated to 1.0.230; `cargo deny`
   passes again (studio#017). (Z)
 
