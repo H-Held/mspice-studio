@@ -23,7 +23,6 @@ counts.
 | 020 | [Device and stimulus editor](020-stimulus-editor/rd.md) | blocked | hard | - | dev | MSpice#012 |
 | 021 | [Report view: choose checks, export PDF, regenerate automatically](021-report-view/rd.md) | blocked | medium | - | dev | studio#004, MSpice#096 |
 | 022 | [Live Monte Carlo and layout view](022-live-monte-carlo-view/rd.md) | blocked | medium | - | dev | studio#004, MSpice#112 |
-| 023 | [Read-only save tests fail when run as root](023-root-read-only-tests/rd.md) | in-progress | easy | DennisPockrandt | dev | none |
 
 ## Releases
 
@@ -73,3 +72,5 @@ Entries stay after archiving.
 
 - 007 will change `crates/studio-core/tests/about.rs` (expected engine line
   depends on probe state). Row in `docs/TEST_CHANGES.md` comes with that ticket.
+- 023: TC-023-1 to TC-023-3, read-only save/write tests skip as root (probe
+  first, `skipped: file writable (root?)`). Rows in `docs/TEST_CHANGES.md`.
