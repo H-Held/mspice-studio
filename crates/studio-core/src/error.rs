@@ -70,6 +70,25 @@ pub enum Error {
         path: PathBuf,
         reason: String,
     },
+    // Import buttons (studio#003): STU020 to STU024.
+    ImportUnsupported {
+        path: PathBuf,
+        extension: String,
+        button: String,
+    },
+    ImportInvalid {
+        path: PathBuf,
+        kind: String,
+        reason: String,
+    },
+    ImportTooLarge {
+        path: PathBuf,
+    },
+    ImportUnreadable {
+        path: PathBuf,
+        reason: String,
+    },
+    ImportNeedsProject,
 }
 
 impl Error {
@@ -94,6 +113,11 @@ impl Error {
             Self::NotAProject { .. } => "STU012",
             Self::UnsupportedProjectFormat { .. } => "STU013",
             Self::CannotWrite { .. } => "STU014",
+            Self::ImportUnsupported { .. } => "STU020",
+            Self::ImportInvalid { .. } => "STU021",
+            Self::ImportTooLarge { .. } => "STU022",
+            Self::ImportUnreadable { .. } => "STU023",
+            Self::ImportNeedsProject => "STU024",
         }
     }
 }
@@ -162,6 +186,35 @@ impl fmt::Display for Error {
             ),
             Self::CannotWrite { path, reason } => {
                 write!(f, "cannot write '{}': {reason}", path.display())
+            }
+            Self::ImportUnsupported {
+                path,
+                extension,
+                button,
+            } => write!(
+                f,
+                "cannot import '{}': unsupported file type '{extension}' for {button}",
+                path.display()
+            ),
+            Self::ImportInvalid { path, kind, reason } => write!(
+                f,
+                "cannot import '{}': not a valid {kind} file ({reason})",
+                path.display()
+            ),
+            Self::ImportTooLarge { path } => write!(
+                f,
+                "cannot import '{}': file is larger than 256 MiB",
+                path.display()
+            ),
+            Self::ImportUnreadable { path, reason } => {
+                write!(
+                    f,
+                    "cannot import '{}': cannot read: {reason}",
+                    path.display()
+                )
+            }
+            Self::ImportNeedsProject => {
+                f.write_str("cannot import: open or create a project first")
             }
         }
     }
