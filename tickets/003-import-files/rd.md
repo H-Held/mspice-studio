@@ -1,10 +1,10 @@
 # 003 - Import buttons: KiCad files, libraries, ready simulation cases
 
-- Status: ready
+- Status: in-progress
 - Difficulty: hard (own KiCad S-expression reader, licence boundary, safe copy rules)
 - Task: S1 (part, S1 stays open)
 - Requested by: Henry
-- Locked by: none
+- Locked by: DennisPockrandt
 - Base: dev
 - Branch: ticket/003-import-files
 - Merge into: dev
