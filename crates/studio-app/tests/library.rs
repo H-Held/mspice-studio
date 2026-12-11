@@ -153,7 +153,7 @@ fn write(path: &Path, text: &str) {
 }
 
 fn library(dir: &Path) {
-    write(&dir.join("passive/generic_resistor.toml"), RESISTOR);
+    write(&dir.join("passive").join("generic_resistor.toml"), RESISTOR);
     write(&dir.join("passive/generic_capacitor.toml"), CAPACITOR);
     write(&dir.join("loads/generic_rgb_led_addressable.toml"), RGB_LED);
     write(&dir.join("loads/generic_load_custom.toml"), LOAD);
@@ -357,7 +357,7 @@ fn part_editor_curve_errors_one_point() {
 fn part_editor_saves_with_backup() {
     let dir = tempfile::tempdir().unwrap();
     library(dir.path());
-    let file = dir.path().join("passive/generic_resistor.toml");
+    let file = dir.path().join("passive").join("generic_resistor.toml");
     let mut harness = harness(None, Arc::new(FakeChecker));
     load(&mut harness, dir.path());
     open_part(&mut harness, "generic_resistor");
@@ -376,7 +376,7 @@ fn part_editor_saves_with_backup() {
 fn part_editor_save_errors_on_read_only_file() {
     let dir = tempfile::tempdir().unwrap();
     library(dir.path());
-    let file = dir.path().join("passive/generic_resistor.toml");
+    let file = dir.path().join("passive").join("generic_resistor.toml");
     let mut harness = harness(None, Arc::new(FakeChecker));
     load(&mut harness, dir.path());
     open_part(&mut harness, "generic_resistor");
@@ -459,7 +459,7 @@ fn import_adds_new_part_and_lists_conflict() {
             .contains("id = \"generic_resistor_other\"")
     );
     assert_eq!(
-        fs::read_to_string(lib.join("passive/generic_resistor.toml")).unwrap(),
+        fs::read_to_string(lib.join("passive").join("generic_resistor.toml")).unwrap(),
         RESISTOR
     );
     // The panel shows the new parts.
@@ -473,7 +473,7 @@ fn import_keep_leaves_original_unchanged() {
     let lib = dir.path().join("lib");
     library(&lib);
     let source = import_source(dir.path());
-    let original = lib.join("passive/generic_resistor.toml");
+    let original = lib.join("passive").join("generic_resistor.toml");
     let before = fs::read(&original).unwrap();
     let mut harness = harness(Some(&source), Arc::new(FakeChecker));
     load(&mut harness, &lib);
