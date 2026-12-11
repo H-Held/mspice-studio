@@ -1,10 +1,10 @@
 # 023 - Read-only save tests fail when run as root
 
-- Status: ready
+- Status: in-progress
 - Difficulty: easy (two tests)
 - Task: none
 - Requested by: Lucas (ultrasonic board simulation of 2026-12-11)
-- Locked by: none
+- Locked by: DennisPockrandt
 - Base: dev
 - Branch: ticket/023-root-read-only-tests
 - Merge into: dev
