@@ -13,3 +13,6 @@ or `(Z)`. Rules: [docs/WORKFLOW.md](docs/WORKFLOW.md#versions).
 - Projects: start screen with "New project", "Open project" and recent
   projects; fixed project folders and `studio-project.toml` (format 1.0);
   errors `STU010` to `STU014`. (Y)
+- Run a case with the `mspice` program and stop it: case list, Run, Stop,
+  state line, result list; setting `mspice_path`; errors `STU030` to
+  `STU034` (studio#004). (Y)

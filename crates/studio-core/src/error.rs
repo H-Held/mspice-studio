@@ -40,6 +40,20 @@ pub enum Error {
         path: PathBuf,
         reason: String,
     },
+    EngineNotFound {
+        program: String,
+    },
+    RunFailed {
+        line: String,
+    },
+    RunActive,
+    CannotStartEngine {
+        path: PathBuf,
+        reason: String,
+    },
+    CaseNotFound {
+        path: PathBuf,
+    },
 }
 
 impl Error {
@@ -55,6 +69,11 @@ impl Error {
             Self::NotAProject { .. } => "STU012",
             Self::UnsupportedProjectFormat { .. } => "STU013",
             Self::CannotWrite { .. } => "STU014",
+            Self::EngineNotFound { .. } => "STU030",
+            Self::RunFailed { .. } => "STU031",
+            Self::RunActive => "STU032",
+            Self::CannotStartEngine { .. } => "STU033",
+            Self::CaseNotFound { .. } => "STU034",
         }
     }
 }
@@ -100,6 +119,16 @@ impl fmt::Display for Error {
             Self::CannotWrite { path, reason } => {
                 write!(f, "cannot write '{}': {reason}", path.display())
             }
+            Self::EngineNotFound { program } => write!(
+                f,
+                "cannot find the MSpice engine program '{program}'. Set its path in Settings or the environment variable MSPICE_BIN"
+            ),
+            Self::RunFailed { line } => write!(f, "simulation failed: {line}"),
+            Self::RunActive => f.write_str("a simulation is already running"),
+            Self::CannotStartEngine { path, reason } => {
+                write!(f, "cannot start '{}': {reason}", path.display())
+            }
+            Self::CaseNotFound { path } => write!(f, "case '{}' not found", path.display()),
         }
     }
 }
