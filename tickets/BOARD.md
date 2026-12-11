@@ -23,6 +23,7 @@ counts.
 | 019 | [Test runner view: project tests, results, jump to the failing time](019-test-runner-view/rd.md) | blocked | medium | - | dev | studio#004, studio#008 |
 | 020 | [Device and stimulus editor](020-stimulus-editor/rd.md) | blocked | hard | - | dev | MSpice#012 |
 | 021 | [Report view: choose checks, export PDF, regenerate automatically](021-report-view/rd.md) | blocked | medium | - | dev | studio#004, MSpice#096 |
+| 022 | [Live Monte Carlo and layout view](022-live-monte-carlo-view/rd.md) | blocked | medium | - | dev | studio#004, MSpice#112 |
 
 ## Releases
 
@@ -41,6 +42,7 @@ Open release: **0.1.0** ([plan](https://github.com/H-Held/MSpice/blob/dev/docs/R
 
 ## Waiting (and why)
 
+- 022: needs 004 and MSpice#112 (live stream) (Henry, 2026-12-11).
 - 019: needs 004 and 008. 020: needs MSpice#012 (stimulus modes). 021: needs
   004 and MSpice#096 (PDF report) (all Henry, 2026-12-11).
 - 005: needs 004 and MSpice#019 (progress JSON with patterns and cache).
