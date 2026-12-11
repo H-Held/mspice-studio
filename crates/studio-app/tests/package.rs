@@ -8,6 +8,8 @@
 
 // Whole file is test code: helpers may unwrap like the tests (clippy.toml allow-*-in-tests).
 #![cfg(test)]
+// macOS runs only the refusal test; the archive helpers are unused there.
+#![cfg_attr(target_os = "macos", allow(dead_code))]
 
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -180,6 +182,7 @@ fn listing(dir: &Path) -> Vec<String> {
 }
 
 #[test]
+#[cfg(any(target_os = "linux", windows))]
 fn c1_c3_archive_contents_and_checksum() {
     let r = Repo::new("c1");
     let out = r.package();
@@ -218,6 +221,7 @@ fn c1_c3_archive_contents_and_checksum() {
 }
 
 #[test]
+#[cfg(any(target_os = "linux", windows))]
 fn c2_dirty_tree_stops_and_writes_nothing() {
     let r = Repo::new("c2");
     fs::write(r.0.join("README.md"), "changed\n").unwrap();
@@ -231,6 +235,7 @@ fn c2_dirty_tree_stops_and_writes_nothing() {
 }
 
 #[test]
+#[cfg(any(target_os = "linux", windows))]
 fn c4_changed_byte_no_longer_matches() {
     let r = Repo::new("c4");
     ok(&r.package());
@@ -244,6 +249,7 @@ fn c4_changed_byte_no_longer_matches() {
 }
 
 #[test]
+#[cfg(any(target_os = "linux", windows))]
 fn c5_same_commit_gives_same_bytes_and_one_sum_line() {
     let r = Repo::new("c5");
     ok(&r.package());
@@ -260,6 +266,7 @@ fn c5_same_commit_gives_same_bytes_and_one_sum_line() {
 }
 
 #[test]
+#[cfg(any(target_os = "linux", windows))]
 fn c6_extra_commit_changes_the_archive() {
     let r = Repo::new("c6");
     ok(&r.package());
@@ -271,6 +278,7 @@ fn c6_extra_commit_changes_the_archive() {
 }
 
 #[test]
+#[cfg(any(target_os = "linux", windows))]
 fn missing_file_stops() {
     let r = Repo::new("missing");
     r.git(&["rm", "-q", "THIRD_PARTY.md"]);
@@ -285,6 +293,7 @@ fn missing_file_stops() {
 }
 
 #[test]
+#[cfg(any(target_os = "linux", windows))]
 fn tag_must_match_the_version() {
     let r = Repo::new("tag");
     r.git(&["tag", "v9.9.9"]);
@@ -293,6 +302,20 @@ fn tag_must_match_the_version() {
     assert_eq!(
         String::from_utf8_lossy(&out.stderr).trim_end(),
         "package: tag v9.9.9 does not match Cargo.toml 7.8.9"
+    );
+    assert!(!r.0.join("dist").exists());
+}
+
+#[test]
+#[cfg(target_os = "macos")]
+fn macos_is_refused_and_writes_nothing() {
+    // R1: archives for Linux x86_64 and Windows x86_64 only.
+    let r = Repo::new("mac");
+    let out = r.package();
+    assert_eq!(out.status.code(), Some(1));
+    assert_eq!(
+        String::from_utf8_lossy(&out.stderr).trim_end(),
+        "package: only Linux x86_64 is supported"
     );
     assert!(!r.0.join("dist").exists());
 }

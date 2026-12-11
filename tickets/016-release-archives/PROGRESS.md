@@ -18,3 +18,4 @@
 | 2026-12-11 | C7 checks the link text offline, not over the network | tests run without network; the URL is fixed in the test |
 | 2026-12-11 | archive check compares the binary bytes instead of running it | Studio has no `--version`; it opens a window |
 | 2026-12-11 | README names `mspice_path` (File > Settings) from studio#004 | merge 016 after 004, so the README is right on `dev` |
+| 2026-12-11 | `package.sh` refuses non-Linux systems (`only Linux x86_64 is supported`); packaging tests run on Linux and Windows, macOS checks the refusal | CI macOS 15 (arm64) failed with `only x86_64 is supported`; R1 names Linux and Windows only |

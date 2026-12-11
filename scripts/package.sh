@@ -14,6 +14,8 @@ fail() { echo "package: $*" >&2; exit 1; }
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$root"
+# Linux x86_64 only (R1); macOS archives: later ticket.
+[ "$(uname -s)" = "Linux" ] || fail "only Linux x86_64 is supported"
 [ "$(uname -m)" = "x86_64" ] || fail "only x86_64 is supported"
 [ -z "$(git status --porcelain)" ] || fail "working tree not clean"
 
