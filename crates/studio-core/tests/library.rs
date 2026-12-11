@@ -588,6 +588,12 @@ fn save_writes_file_and_backup() {
     assert!(!doc.is_modified());
 }
 
+/// True when `file` can still be opened for writing, as for root despite
+/// the read-only flag. Opens in append mode and writes nothing.
+fn file_is_writable(file: &Path) -> bool {
+    fs::OpenOptions::new().append(true).open(file).is_ok()
+}
+
 #[test]
 fn save_errors_on_read_only_file_and_keeps_changes() {
     let dir = tempfile::tempdir().unwrap();
@@ -598,6 +604,15 @@ fn save_errors_on_read_only_file_and_keeps_changes() {
     let mut permissions = fs::metadata(&file).unwrap().permissions();
     permissions.set_readonly(true);
     fs::set_permissions(&file, permissions.clone()).unwrap();
+    // As root (Docker, many CI runners) a read-only file stays writable;
+    // the save error cannot occur there (studio#023, TC-023-1).
+    if file_is_writable(&file) {
+        println!("skipped: file writable (root?)");
+        #[allow(clippy::permissions_set_readonly_false)]
+        permissions.set_readonly(false);
+        fs::set_permissions(&file, permissions).unwrap();
+        return;
+    }
 
     let error = doc.save().unwrap_err();
     assert_eq!(error.code(), "STU182");
