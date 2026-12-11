@@ -4,3 +4,4 @@
 |---|---|---|---|---|---|
 | 001 | Rust GUI base | done | 2026-11-29 | dev | [001](001-rust-base/SUMMARY.md) |
 | 002 | Project workspace: create, open, manage | done | 2026-12-07 | dev | [002](002-project-workspace/SUMMARY.md) |
+| 017 | Cargo.lock pins a yanked serde; cargo deny fails | done | 2026-12-11 | dev | [017](017-yanked-serde/SUMMARY.md) |

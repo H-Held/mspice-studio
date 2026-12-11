@@ -1,10 +1,10 @@
 # 017 - Cargo.lock pins a yanked serde; cargo deny fails
 
-- Status: in-progress
+- Status: done
 - Difficulty: easy (lock file update)
 - Task: none
 - Requested by: DennisPockrandt (found on CI of `dev` `fd955f2`)
-- Locked by: DennisPockrandt
+- Locked by: none
 - Base: dev
 - Branch: ticket/017-yanked-serde
 - Merge into: dev
