@@ -14,6 +14,12 @@ versions: [Cargo.lock](Cargo.lock). Allowed licences: [deny.toml](deny.toml).
 | `egui_kittest` (tests only) | 0.37.0 | MIT OR Apache-2.0 | GUI tests without a window |
 | `tempfile` (tests only) | 3.27.0 | MIT OR Apache-2.0 | Temporary folders in tests |
 
+- **KiCad (studio#003):** no KiCad code, no KiCad grammar text and no KiCad
+  test files are included. The check of imported KiCad files
+  (`crates/studio-core/src/kicad_sexpr.rs`) is our own minimal reader
+  (balanced brackets, first token, `version`, title); `.kicad_pro` is read with
+  `serde_json`. No GPL, LGPL or AGPL crate; Studio never links KiCad. Test
+  `crates/studio-core/tests/licence.rs` guards the GPL rule from `cargo metadata`.
 - **Releases:** ship the licence texts and notices of all included packages,
   also for the fonts (OFL-1.1, Ubuntu-font-1.0).
 - **MPL-2.0:** only unmodified packages.

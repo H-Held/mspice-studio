@@ -6,6 +6,8 @@
 
 mod about;
 mod error;
+mod import;
+mod kicad_sexpr;
 mod library;
 mod project;
 mod recent;
@@ -15,6 +17,11 @@ mod workspace;
 
 pub use about::about_lines;
 pub use error::Error;
+pub use import::{
+    FileChooser, FileKind, IMPORT_LIMIT, IMPORT_NEEDS_PROJECT, ImportButton, ImportResult,
+    Imported, KICAD_NOTE, classify, import_files,
+};
+pub use kicad_sexpr::{KicadInfo, KicadKind, read_kicad};
 pub use library::{
     CHECK_DELAY, CategoryNode, CheckJob, CheckReport, CliChecker, Conflict, CurvePreview, CurveRef,
     Diagnostic, ImportPlan, ImportReport, LIBCHECK_PROGRAM, LIBRARY_MANIFEST, Library, LiveCheck,
@@ -27,4 +34,6 @@ pub use project::{PROJECT_FILE, PROJECT_FOLDERS, PROJECT_FORMAT, Project, valida
 pub use recent::{RECENT_FILE, RECENT_MAX, Recent, RecentEntry, recent_file};
 pub use state::{Action, State};
 pub use version::Version;
-pub use workspace::{FolderDialog, NEW_PROJECT_TITLE, OPEN_PROJECT_TITLE, Workspace};
+pub use workspace::{
+    FolderDialog, IMPORT_RESULTS_MAX, NEW_PROJECT_TITLE, OPEN_PROJECT_TITLE, Workspace,
+};
