@@ -13,6 +13,11 @@ or `(Z)`. Rules: [docs/WORKFLOW.md](docs/WORKFLOW.md#versions).
 - Projects: start screen with "New project", "Open project" and recent
   projects; fixed project folders and `studio-project.toml` (format 1.0);
   errors `STU010` to `STU014`. (Y)
+- Library browser and part editor (studio#018): panel with category tree and
+  search, form per part parameter with unit, range and help, live
+  `mspice-libcheck` findings at the fields, curve preview, save with `.bak`,
+  import with keep/replace/rename; errors `STU180` to `STU188`. See
+  [docs/LIBRARY.md](docs/LIBRARY.md). (Y)
 
 ### Fixed
 

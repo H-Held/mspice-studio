@@ -137,9 +137,15 @@ name = "test"
 parts = ["parts/*.toml", "parts/loads/*.toml"]
 "#;
 
+#[track_caller]
 fn write(path: &Path, text: &str) {
-    fs::create_dir_all(path.parent().unwrap()).unwrap();
-    fs::write(path, text).unwrap();
+    let result = match path.parent() {
+        Some(parent) => fs::create_dir_all(parent).and_then(|()| fs::write(path, text)),
+        None => fs::write(path, text),
+    };
+    if let Err(error) = result {
+        unreachable!("cannot write '{}': {error}", path.display());
+    }
 }
 
 /// Library with a manifest: resistor, capacitor, RGB LED, load with curve,
@@ -619,8 +625,12 @@ struct CountingChecker {
 impl PartChecker for CountingChecker {
     fn check(&self, file: &Path) -> Result<Vec<Diagnostic>, Error> {
         self.calls.fetch_add(1, Ordering::SeqCst);
-        let text = fs::read_to_string(file).unwrap();
-        self.texts.lock().unwrap().push(text.clone());
+        let text = fs::read_to_string(file).map_err(|error| Error::LibcheckFailed {
+            reason: error.to_string(),
+        })?;
+        if let Ok(mut texts) = self.texts.lock() {
+            texts.push(text.clone());
+        }
         Ok(text
             .lines()
             .enumerate()
@@ -629,7 +639,7 @@ impl PartChecker for CountingChecker {
                 code: "E0033".to_string(),
                 severity: "error".to_string(),
                 message: "negative".to_string(),
-                line: u32::try_from(index + 1).unwrap(),
+                line: u32::try_from(index + 1).unwrap_or(u32::MAX),
                 hint: String::new(),
             })
             .collect())
@@ -809,7 +819,7 @@ fn import_keep_leaves_target_part_unchanged() {
     assert_eq!(report.kept, ["generic_resistor"]);
     // The new part and its data file are added.
     let added = target.join("parts/generic_load_custom.toml");
-    assert_eq!(report.added, [added.clone()]);
+    assert_eq!(report.added, std::slice::from_ref(&added));
     assert_eq!(fs::read_to_string(&added).unwrap(), LOAD);
     assert_eq!(
         fs::read_to_string(target.join("parts/data/iv.csv")).unwrap(),
@@ -829,7 +839,7 @@ fn import_replace_keeps_backup() {
     let resistor = target.join("parts/generic_resistor.toml");
     let plan = plan_import(&target, &source).unwrap();
     let report = apply_import(&plan, &[Resolution::Replace]).unwrap();
-    assert_eq!(report.replaced, [resistor.clone()]);
+    assert_eq!(report.replaced, std::slice::from_ref(&resistor));
     assert_eq!(
         fs::read_to_string(&resistor).unwrap(),
         RESISTOR.replace("Linear resistor", "Other resistor")
