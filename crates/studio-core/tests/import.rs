@@ -17,30 +17,42 @@ const PCB: &str = "(kicad_pcb (version 20241229) (generator \"hand\"))\n";
 const PROJECT: &str = "{\"meta\": {\"filename\": \"amp.kicad_pro\", \"version\": 3}}\n";
 const CASE: &str = "* amplifier\nR1 in out 1k\n.end\n";
 
+#[track_caller]
 fn write(path: &Path, text: impl AsRef<[u8]>) {
-    if let Some(parent) = path.parent() {
-        fs::create_dir_all(parent).unwrap();
+    let result = match path.parent() {
+        Some(parent) => fs::create_dir_all(parent).and_then(|()| fs::write(path, text)),
+        None => fs::write(path, text),
+    };
+    if let Err(error) = result {
+        unreachable!("cannot write '{}': {error}", path.display());
     }
-    fs::write(path, text).unwrap();
+}
+
+#[track_caller]
+fn ok<T, E: std::fmt::Debug>(result: Result<T, E>) -> T {
+    match result {
+        Ok(value) => value,
+        Err(error) => unreachable!("{error:?}"),
+    }
 }
 
 /// New project `p` in a temporary folder, and a source folder `src`.
 fn setup() -> (tempfile::TempDir, Project, PathBuf) {
-    let dir = tempfile::tempdir().unwrap();
-    let project = Project::create(dir.path(), "p").unwrap();
+    let dir = ok(tempfile::tempdir());
+    let project = ok(Project::create(dir.path(), "p"));
     let source = dir.path().join("src");
-    fs::create_dir(&source).unwrap();
+    ok(fs::create_dir(&source));
     (dir, project, source)
 }
 
+#[track_caller]
 fn imported(result: &Result<Imported, Error>) -> &Imported {
-    result.as_ref().unwrap()
+    ok(result.as_ref())
 }
 
 fn names(dir: &Path) -> Vec<String> {
-    let mut names: Vec<String> = fs::read_dir(dir)
-        .unwrap()
-        .map(|entry| entry.unwrap().file_name().to_string_lossy().into_owned())
+    let mut names: Vec<String> = ok(fs::read_dir(dir))
+        .map(|entry| ok(entry).file_name().to_string_lossy().into_owned())
         .collect();
     names.sort();
     names
@@ -141,12 +153,12 @@ fn classify_rejects_folder_without_library_toml() {
 
 #[cfg(unix)]
 fn mtime(path: &Path) -> std::time::SystemTime {
-    fs::symlink_metadata(path).unwrap().modified().unwrap()
+    ok(ok(fs::symlink_metadata(path)).modified())
 }
 
 #[cfg(not(unix))]
 fn mtime(path: &Path) -> std::time::SystemTime {
-    fs::metadata(path).unwrap().modified().unwrap()
+    ok(ok(fs::metadata(path)).modified())
 }
 
 #[test]
@@ -160,14 +172,22 @@ fn copy_identical_and_source_unchanged() {
     write(&case, &case_bytes);
     let before = (mtime(&sch), mtime(&case));
 
-    let results = import_files(project.dir(), ImportButton::Kicad, &[sch.clone()]);
+    let results = import_files(
+        project.dir(),
+        ImportButton::Kicad,
+        std::slice::from_ref(&sch),
+    );
     let target = &imported(&results[0].outcome).target;
     assert_eq!(*target, project.dir().join("kicad").join("amp.kicad_sch"));
     assert!(!imported(&results[0].outcome).renamed);
     assert_eq!(fs::read(target).unwrap(), SCHEMATIC.as_bytes());
     assert_eq!(results[0].line(), "amp.kicad_sch: imported");
 
-    let results = import_files(project.dir(), ImportButton::Case, &[case.clone()]);
+    let results = import_files(
+        project.dir(),
+        ImportButton::Case,
+        std::slice::from_ref(&case),
+    );
     let target = &imported(&results[0].outcome).target;
     assert_eq!(*target, project.dir().join("cases").join("amp.cir"));
     assert_eq!(fs::read(target).unwrap(), case_bytes);
@@ -217,8 +237,16 @@ fn name_clash_keeps_existing_and_numbers_new() {
     let changed = SCHEMATIC.replace("Amp", "Amp two");
     write(&other, &changed);
 
-    import_files(project.dir(), ImportButton::Kicad, &[first.clone()]);
-    let results = import_files(project.dir(), ImportButton::Kicad, &[other.clone()]);
+    import_files(
+        project.dir(),
+        ImportButton::Kicad,
+        std::slice::from_ref(&first),
+    );
+    let results = import_files(
+        project.dir(),
+        ImportButton::Kicad,
+        std::slice::from_ref(&other),
+    );
     let second = imported(&results[0].outcome);
     assert!(second.renamed);
     assert_eq!(
@@ -249,7 +277,11 @@ fn name_clash_keeps_compound_extension() {
     let (_dir, project, source) = setup();
     let file = source.join("amp.mspice.toml");
     write(&file, "name = \"amp\"\n");
-    import_files(project.dir(), ImportButton::Case, &[file.clone()]);
+    import_files(
+        project.dir(),
+        ImportButton::Case,
+        std::slice::from_ref(&file),
+    );
     let results = import_files(project.dir(), ImportButton::Case, &[file]);
     assert_eq!(
         results[0].line(),
@@ -393,7 +425,11 @@ fn rejects_empty_and_invalid_cases() {
 fn rejects_missing_source_with_read_error() {
     let (_dir, project, source) = setup();
     let missing = source.join("gone.cir");
-    let results = import_files(project.dir(), ImportButton::Case, &[missing.clone()]);
+    let results = import_files(
+        project.dir(),
+        ImportButton::Case,
+        std::slice::from_ref(&missing),
+    );
     let error = results[0].outcome.as_ref().unwrap_err();
     assert_eq!(error.code(), "STU023");
     // The OS text differs between systems; Linux and macOS give this one.
@@ -420,7 +456,11 @@ fn symlink_copied_as_file() {
     let link = source.join("link.cir");
     std::os::unix::fs::symlink(&real, &link).unwrap();
 
-    let results = import_files(project.dir(), ImportButton::Case, &[link.clone()]);
+    let results = import_files(
+        project.dir(),
+        ImportButton::Case,
+        std::slice::from_ref(&link),
+    );
     assert_eq!(results[0].line(), "link.cir: imported");
     let target = project.dir().join("cases").join("link.cir");
     let metadata = fs::symlink_metadata(&target).unwrap();
@@ -460,7 +500,11 @@ fn too_large_rejected_before_copy() {
         .unwrap()
         .set_len(IMPORT_LIMIT + 1024 * 1024)
         .unwrap();
-    let results = import_files(project.dir(), ImportButton::Case, &[big.clone()]);
+    let results = import_files(
+        project.dir(),
+        ImportButton::Case,
+        std::slice::from_ref(&big),
+    );
     let error = results[0].outcome.as_ref().unwrap_err();
     assert_eq!(error.code(), "STU022");
     assert_eq!(
@@ -484,7 +528,11 @@ fn too_large_library_folder_rejected_before_copy() {
             .set_len(IMPORT_LIMIT / 2 + 1)
             .unwrap();
     }
-    let results = import_files(project.dir(), ImportButton::Library, &[lib.clone()]);
+    let results = import_files(
+        project.dir(),
+        ImportButton::Library,
+        std::slice::from_ref(&lib),
+    );
     let error = results[0].outcome.as_ref().unwrap_err();
     assert_eq!(error.code(), "STU022");
     assert_eq!(
@@ -541,7 +589,11 @@ fn target_not_writable_gives_stu014_and_source_untouched() {
         fs::set_permissions(&cases, fs::Permissions::from_mode(0o755)).unwrap();
         return;
     }
-    let results = import_files(project.dir(), ImportButton::Case, &[file.clone()]);
+    let results = import_files(
+        project.dir(),
+        ImportButton::Case,
+        std::slice::from_ref(&file),
+    );
     fs::set_permissions(&cases, fs::Permissions::from_mode(0o755)).unwrap();
     let error = results[0].outcome.as_ref().unwrap_err();
     assert_eq!(error.code(), "STU014");
@@ -554,4 +606,15 @@ fn target_not_writable_gives_stu014_and_source_untouched() {
     );
     assert_eq!(fs::read_to_string(&file).unwrap(), CASE);
     assert!(names(&cases).is_empty());
+}
+
+#[test]
+fn library_toml_missing_copies_nothing() {
+    let (_dir, project, source) = setup();
+    write(&source.join("other.lib"), ".model d d\n");
+    let missing = source.join("library.toml");
+    let results = import_files(project.dir(), ImportButton::Library, &[missing]);
+    let error = results[0].outcome.as_ref().unwrap_err();
+    assert_eq!(error.code(), "STU023");
+    assert!(names(&project.dir().join("libraries")).is_empty());
 }

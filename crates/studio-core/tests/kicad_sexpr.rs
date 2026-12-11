@@ -46,8 +46,12 @@ fn reads_project_json_object() {
     assert_eq!(info.version, None);
 }
 
+#[track_caller]
 fn reason(kind: KicadKind, bytes: &[u8]) -> String {
-    read_kicad(kind, bytes).unwrap_err()
+    match read_kicad(kind, bytes) {
+        Ok(info) => unreachable!("expected an error, got {info:?}"),
+        Err(reason) => reason,
+    }
 }
 
 #[test]

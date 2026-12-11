@@ -39,13 +39,14 @@ fn metadata() -> Value {
         .args(["metadata", "--format-version", "1", "--locked"])
         .current_dir(env!("CARGO_MANIFEST_DIR"))
         .output()
-        .unwrap();
+        .unwrap_or_else(|error| unreachable!("cannot run cargo metadata: {error}"));
     assert!(
         output.status.success(),
         "{}",
         String::from_utf8_lossy(&output.stderr)
     );
-    serde_json::from_slice(&output.stdout).unwrap()
+    serde_json::from_slice(&output.stdout)
+        .unwrap_or_else(|error| unreachable!("cargo metadata gave no JSON: {error}"))
 }
 
 #[test]

@@ -29,6 +29,7 @@
 | 2026-12-11 | Results accumulate per open project (max 100), cleared on project change | C16 wants three imports in one view |
 | 2026-12-11 | Writes use `create_new`; on write error only our new file/folder is removed | Never overwrite (R2), no half files |
 | 2026-12-11 | Licence test: package flagged when every `OR` choice contains GPL (also `AND GPL`, old `/` form) | Current tree has `r-efi` and `self_cell` dual-licensed with GPL options; deny.toml allows them via the other licence. `cargo deny` stays the full check |
+| 2026-12-11 | Chosen `library.toml` missing: `STU023`, nothing copied | Else the parent folder would be copied without a library file |
 | 2026-12-11 | Missing source file: `STU023` exact text on Unix, OS text on Windows | OS message differs per system |
 | 2026-12-11 | Tree read from disk only after project change and import, not every frame | Cost per frame |
 
@@ -42,8 +43,8 @@
 
 | Command | Result (summary line) |
 |---|---|
-| `cargo test --workspace --release --locked` | see "Full run" below |
-| C1-C4, C13, C14: `cargo test -p studio-core --release --locked --test import` | 20 passed |
+| `cargo test --workspace --release --locked` | 131 passed, 0 failed, 1 ignored (Linux, normal user) |
+| C1-C4, C13, C14: `cargo test -p studio-core --release --locked --test import` | 21 passed |
 | C5, C6: `... --test kicad_sexpr` | 6 passed |
 | C8: `... --test licence` | 3 passed (real tree clean, injected GPL/LGPL/AGPL found) |
 | C9-C12, C15, C17: `cargo test -p mspice-studio --release --locked --test gui` | 15 passed |

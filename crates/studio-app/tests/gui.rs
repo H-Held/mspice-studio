@@ -231,12 +231,14 @@ fn click_import(harness: &mut Harness<'_, App>, button: ImportButton) {
 
 fn source_files(parent: &Path, files: &[(&str, &str)]) -> Vec<PathBuf> {
     let source = parent.join("src");
-    fs::create_dir_all(&source).unwrap();
     files
         .iter()
         .map(|(name, text)| {
-            fs::write(source.join(name), text).unwrap();
-            source.join(name)
+            let path = source.join(name);
+            if let Err(error) = fs::create_dir_all(&source).and_then(|()| fs::write(&path, text)) {
+                unreachable!("cannot write '{}': {error}", path.display());
+            }
+            path
         })
         .collect()
 }

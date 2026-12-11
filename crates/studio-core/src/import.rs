@@ -255,6 +255,8 @@ fn import_one(project_dir: &Path, button: ImportButton, path: &Path) -> Result<I
         let source = if path.is_dir() {
             path
         } else {
+            // The chosen `library.toml` must exist, or nothing is copied.
+            fs::metadata(path).map_err(|error| unreadable(path, &error))?;
             path.parent().unwrap_or(path)
         };
         return import_folder(project_dir, &target_dir, source);
