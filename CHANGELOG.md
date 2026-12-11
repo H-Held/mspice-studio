@@ -13,3 +13,9 @@ or `(Z)`. Rules: [docs/WORKFLOW.md](docs/WORKFLOW.md#versions).
 - Projects: start screen with "New project", "Open project" and recent
   projects; fixed project folders and `studio-project.toml` (format 1.0);
   errors `STU010` to `STU014`. (Y)
+
+### Fixed
+
+- `Cargo.lock`: serde 1.0.229 (yanked) updated to 1.0.230; `cargo deny`
+  passes again (studio#017). (Z)
+
