@@ -13,6 +13,9 @@ or `(Z)`. Rules: [docs/WORKFLOW.md](docs/WORKFLOW.md#versions).
 - Projects: start screen with "New project", "Open project" and recent
   projects; fixed project folders and `studio-project.toml` (format 1.0);
   errors `STU010` to `STU014`. (Y)
+- Release archives `scripts/package.sh` and `scripts/package.ps1` with
+  `dist/SHA256SUMS`, byte-identical per commit; README names the MSpice
+  download (studio#016). (Z)
 
 ### Fixed
 
