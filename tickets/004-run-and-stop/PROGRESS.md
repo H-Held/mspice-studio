@@ -34,6 +34,15 @@
 | 2026-12-11 | C16 = `compare_detects_one_changed_byte` on the comparison function | same function as in C15; no copy of the result needed |
 | 2026-12-11 | test files start with `#![cfg(test)]` | helper functions outside `#[test]` may unwrap like tests (`clippy.toml` allow-*-in-tests) |
 
+## Henry's answer (2026-12-11, written, relayed by Dennis)
+
+- Assumptions a, b, d, e, f confirmed.
+- b (Stop = immediate kill) is a deviation from R4 ("kill after 2 s"): to be
+  named in SUMMARY.md as such.
+- c: `#[ignore]` for `needs_engine_equals_cli` is enough for now; the CI step
+  that builds MSpice comes later as its own ticket.
+- Merge after C17. With it the GUI-to-engine connection is done.
+
 ## Open
 
 - C17 manual screenshot (Run, Stop, Run again, result list).
