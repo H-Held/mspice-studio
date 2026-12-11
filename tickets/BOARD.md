@@ -19,6 +19,7 @@ counts.
 | 014 | [Show measurement and check results (PASS/FAIL)](014-check-results-view/rd.md) | blocked | medium | - | dev | MSpice#055 (`--report json` on MSpice `dev`); studio#008 (waveform view on `dev`) |
 | 015 | [Netlist editor with error display](015-netlist-editor/rd.md) | blocked | medium | - | dev | studio#004 (runner on `dev`) |
 | 016 | [Release archives of Studio with checksums](016-release-archives/rd.md) | ready | easy | - | dev | none |
+| 017 | [Cargo.lock pins a yanked serde; cargo deny fails](017-yanked-serde/rd.md) | ready | easy | - | dev | none |
 
 ## Releases
 
@@ -32,6 +33,7 @@ Open release: **0.1.0** ([plan](https://github.com/H-Held/MSpice/blob/dev/docs/R
 
 ## Can start now
 
+- 017: CI job "Dependencies and licences" red since `fd955f2` (yanked serde); first.
 - 003, 004: studio#002 merged on 2026-12-07.
 
 ## Waiting (and why)
