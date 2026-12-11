@@ -372,6 +372,12 @@ fn part_editor_saves_with_backup() {
     assert_eq!(fs::read_to_string(backup_path(&file)).unwrap(), RESISTOR);
 }
 
+/// True when `file` can still be opened for writing, as for root despite
+/// the read-only flag. Opens in append mode and writes nothing.
+fn file_is_writable(file: &Path) -> bool {
+    fs::OpenOptions::new().append(true).open(file).is_ok()
+}
+
 #[test]
 fn part_editor_save_errors_on_read_only_file() {
     let dir = tempfile::tempdir().unwrap();
@@ -384,6 +390,15 @@ fn part_editor_save_errors_on_read_only_file() {
     let mut permissions = fs::metadata(&file).unwrap().permissions();
     permissions.set_readonly(true);
     fs::set_permissions(&file, permissions.clone()).unwrap();
+    // As root (Docker, many CI runners) a read-only file stays writable;
+    // the save error cannot occur there (studio#023, TC-023-2).
+    if file_is_writable(&file) {
+        println!("skipped: file writable (root?)");
+        #[allow(clippy::permissions_set_readonly_false)]
+        permissions.set_readonly(false);
+        fs::set_permissions(&file, permissions).unwrap();
+        return;
+    }
 
     harness.get_by_role_and_label(Role::Button, "Save").click();
     harness.run();
